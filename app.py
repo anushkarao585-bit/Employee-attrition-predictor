@@ -53,7 +53,7 @@ cols = st.columns(3)
 for i, name in enumerate(key_fields):
     inputs[name] = render_field(name, cols[i % 3])
 
-with st.expander("More details (optional, typical values are used if you leave these alone)"):
+with st.expander("More details (optional)"):
     cols = st.columns(3)
     for i, name in enumerate(other_fields):
         inputs[name] = render_field(name, cols[i % 3])
