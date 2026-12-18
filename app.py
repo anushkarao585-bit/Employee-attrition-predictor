@@ -5,6 +5,13 @@ import streamlit as st
 
 st.set_page_config(page_title="Employee Attrition Predictor", page_icon="👥", layout="wide")
 
+# Fields shown up front. Edit this list to change what appears.
+KEY_FIELDS = [
+    "OverTime", "MonthlyIncome", "Age", "JobRole", "MaritalStatus", "BusinessTravel",
+    "TotalWorkingYears", "YearsAtCompany", "StockOptionLevel",
+    "JobSatisfaction", "EnvironmentSatisfaction", "WorkLifeBalance",
+]
+
 
 @st.cache_resource
 def load_assets():
@@ -16,9 +23,23 @@ def load_assets():
 
 
 lr, rf, meta = load_assets()
+all_fields = meta["features"]
+key_fields = [f for f in KEY_FIELDS if f in all_fields]
+other_fields = [f for f in all_fields if f not in key_fields]
+
+
+def render_field(name, container):
+    if name in meta["categorical"]:
+        info = meta["categorical"][name]
+        return container.selectbox(name, info["options"],
+                                   index=info["options"].index(info["default"]), key=name)
+    info = meta["numeric"][name]
+    return container.number_input(name, min_value=info["min"], max_value=info["max"],
+                                  value=info["median"], step=1, key=name)
+
 
 st.title("👥 Employee Attrition Predictor")
-st.caption("Logistic Regression + Random Forest. Enter an employee's details to estimate the chance they leave.")
+st.caption("Logistic Regression + Random Forest. Enter an employee's key details to estimate the chance they leave.")
 
 with st.sidebar:
     st.header("Settings")
@@ -26,26 +47,19 @@ with st.sidebar:
                           help="Lower = flag more employees as at-risk (catches more leavers, more false alarms).")
 
 inputs = {}
-st.subheader("Employee details")
 
-cat_names = list(meta["categorical"].keys())
-num_names = list(meta["numeric"].keys())
-
+st.subheader("Key details")
 cols = st.columns(3)
-for i, name in enumerate(cat_names):
-    info = meta["categorical"][name]
-    with cols[i % 3]:
-        inputs[name] = st.selectbox(name, info["options"], index=info["options"].index(info["default"]))
+for i, name in enumerate(key_fields):
+    inputs[name] = render_field(name, cols[i % 3])
 
-cols = st.columns(4)
-for i, name in enumerate(num_names):
-    info = meta["numeric"][name]
-    with cols[i % 4]:
-        inputs[name] = st.number_input(name, min_value=info["min"], max_value=info["max"],
-                                       value=info["median"], step=1)
+with st.expander("More details (optional, typical values are used if you leave these alone)"):
+    cols = st.columns(3)
+    for i, name in enumerate(other_fields):
+        inputs[name] = render_field(name, cols[i % 3])
 
 if st.button("Predict attrition risk", type="primary"):
-    row = pd.DataFrame([inputs])[meta["features"]]
+    row = pd.DataFrame([inputs])[all_fields]
     p_lr = float(lr.predict_proba(row)[0, 1])
     p_rf = float(rf.predict_proba(row)[0, 1])
     p_avg = (p_lr + p_rf) / 2
