@@ -1,0 +1,216 @@
+{
+  "features": [
+    "Age",
+    "BusinessTravel",
+    "DailyRate",
+    "Department",
+    "DistanceFromHome",
+    "Education",
+    "EducationField",
+    "EnvironmentSatisfaction",
+    "Gender",
+    "HourlyRate",
+    "JobInvolvement",
+    "JobLevel",
+    "JobRole",
+    "JobSatisfaction",
+    "MaritalStatus",
+    "MonthlyIncome",
+    "MonthlyRate",
+    "NumCompaniesWorked",
+    "OverTime",
+    "PercentSalaryHike",
+    "PerformanceRating",
+    "RelationshipSatisfaction",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "WorkLifeBalance",
+    "YearsAtCompany",
+    "YearsInCurrentRole",
+    "YearsSinceLastPromotion",
+    "YearsWithCurrManager"
+  ],
+  "numeric": {
+    "Age": {
+      "min": 18,
+      "max": 60,
+      "median": 36
+    },
+    "DailyRate": {
+      "min": 102,
+      "max": 1499,
+      "median": 802
+    },
+    "DistanceFromHome": {
+      "min": 1,
+      "max": 29,
+      "median": 7
+    },
+    "Education": {
+      "min": 1,
+      "max": 5,
+      "median": 3
+    },
+    "EnvironmentSatisfaction": {
+      "min": 1,
+      "max": 4,
+      "median": 3
+    },
+    "HourlyRate": {
+      "min": 30,
+      "max": 100,
+      "median": 66
+    },
+    "JobInvolvement": {
+      "min": 1,
+      "max": 4,
+      "median": 3
+    },
+    "JobLevel": {
+      "min": 1,
+      "max": 5,
+      "median": 2
+    },
+    "JobSatisfaction": {
+      "min": 1,
+      "max": 4,
+      "median": 3
+    },
+    "MonthlyIncome": {
+      "min": 1009,
+      "max": 19999,
+      "median": 4919
+    },
+    "MonthlyRate": {
+      "min": 2094,
+      "max": 26999,
+      "median": 14235
+    },
+    "NumCompaniesWorked": {
+      "min": 0,
+      "max": 9,
+      "median": 2
+    },
+    "PercentSalaryHike": {
+      "min": 11,
+      "max": 25,
+      "median": 14
+    },
+    "PerformanceRating": {
+      "min": 3,
+      "max": 4,
+      "median": 3
+    },
+    "RelationshipSatisfaction": {
+      "min": 1,
+      "max": 4,
+      "median": 3
+    },
+    "StockOptionLevel": {
+      "min": 0,
+      "max": 3,
+      "median": 1
+    },
+    "TotalWorkingYears": {
+      "min": 0,
+      "max": 40,
+      "median": 10
+    },
+    "TrainingTimesLastYear": {
+      "min": 0,
+      "max": 6,
+      "median": 3
+    },
+    "WorkLifeBalance": {
+      "min": 1,
+      "max": 4,
+      "median": 3
+    },
+    "YearsAtCompany": {
+      "min": 0,
+      "max": 40,
+      "median": 5
+    },
+    "YearsInCurrentRole": {
+      "min": 0,
+      "max": 18,
+      "median": 3
+    },
+    "YearsSinceLastPromotion": {
+      "min": 0,
+      "max": 15,
+      "median": 1
+    },
+    "YearsWithCurrManager": {
+      "min": 0,
+      "max": 17,
+      "median": 3
+    }
+  },
+  "categorical": {
+    "BusinessTravel": {
+      "options": [
+        "Non-Travel",
+        "Travel_Frequently",
+        "Travel_Rarely"
+      ],
+      "default": "Travel_Rarely"
+    },
+    "Department": {
+      "options": [
+        "Human Resources",
+        "Research & Development",
+        "Sales"
+      ],
+      "default": "Research & Development"
+    },
+    "EducationField": {
+      "options": [
+        "Human Resources",
+        "Life Sciences",
+        "Marketing",
+        "Medical",
+        "Other",
+        "Technical Degree"
+      ],
+      "default": "Life Sciences"
+    },
+    "Gender": {
+      "options": [
+        "Female",
+        "Male"
+      ],
+      "default": "Male"
+    },
+    "JobRole": {
+      "options": [
+        "Healthcare Representative",
+        "Human Resources",
+        "Laboratory Technician",
+        "Manager",
+        "Manufacturing Director",
+        "Research Director",
+        "Research Scientist",
+        "Sales Executive",
+        "Sales Representative"
+      ],
+      "default": "Sales Executive"
+    },
+    "MaritalStatus": {
+      "options": [
+        "Divorced",
+        "Married",
+        "Single"
+      ],
+      "default": "Married"
+    },
+    "OverTime": {
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "default": "No"
+    }
+  }
+}
