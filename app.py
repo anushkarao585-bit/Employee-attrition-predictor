@@ -101,6 +101,11 @@ def chart_overall():
 
 st.title("👥 Employee Attrition Predictor")
 st.caption("Logistic Regression + Random Forest. Enter an employee's key details to estimate the chance they leave.")
+st.info(
+    "🎓 **Educational project.** This app was built for learning and demonstration. "
+    "It is trained on the IBM HR Analytics sample dataset, which is fictional, "
+    "so its predictions should not be used for real hiring, firing or HR decisions."
+)
 
 with st.sidebar:
     st.header("Settings")
@@ -147,3 +152,11 @@ if st.button("Predict attrition risk", type="primary"):
     with tab3:
         st.altair_chart(chart_overall())
         st.caption("Top 10 factors the Random Forest relies on across all employees.")
+
+st.divider()
+st.caption(
+    "Educational project · Built with Python, scikit-learn and Streamlit · "
+    "Models: Logistic Regression and Random Forest · "
+    "Dataset: IBM HR Analytics Employee Attrition (sample data) · "
+    "Predictions are statistical estimates, not facts about any individual."
+)
