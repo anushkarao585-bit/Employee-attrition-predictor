@@ -4,6 +4,15 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Employee Attrition Predictor", page_icon="👥", layout="wide")
+st.markdown(
+    """
+    <style>
+    .stApp { background-color: #e8f5e9; color: #1b1b1b; }
+    [data-testid="stSidebar"] { background-color: #d7eddb; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # Fields shown up front. Edit this list to change what appears.
 KEY_FIELDS = [
